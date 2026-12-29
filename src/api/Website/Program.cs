@@ -77,10 +77,12 @@ var fileServerOptions = new FileServerOptions
     {
         OnPrepareResponse = ctx =>
         {
-            ctx.Context.Response.Headers.CacheControl =
-                ctx.File.Name is "index.html" or "robots.txt" or "favicon.ico" or "security.txt"
-                    ? "public, max-age=3600" // Cannot use cache busting for these files, so cache for 1 hour
-                    : "public, max-age=31536000, immutable"; // Cache all other files for 1 year
+            ctx.Context.Response.Headers.CacheControl = ctx.File.Name switch
+            {
+                "index.html" => "no-cache", // uses ETag caching so page loads are logged in GoAccess
+                "robots.txt" or "favicon.ico" or "security.txt" => "public, max-age=3600",
+                _ => "public, max-age=31536000, immutable",
+            };
         }
     }
 };

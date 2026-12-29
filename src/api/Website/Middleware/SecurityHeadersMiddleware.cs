@@ -13,7 +13,7 @@ public sealed class SecurityHeadersMiddleware(RequestDelegate Next)
 
         const string csp =
             "default-src 'none'; " +
-            "script-src 'self' https://www.google.com https://www.gstatic.com https://plausible.jarrettgilliam.com; " +
+            "script-src 'self' https://www.google.com https://www.gstatic.com; " +
             "style-src 'self'; " +
             "img-src 'self'; " +
             "font-src 'self'; " +
@@ -21,7 +21,7 @@ public sealed class SecurityHeadersMiddleware(RequestDelegate Next)
             "frame-src 'self' https://www.google.com; " +
             "frame-ancestors 'self'; " +
             "base-uri 'self'; " +
-            "connect-src 'self' https://plausible.jarrettgilliam.com/; " +
+            "connect-src 'self'; " +
             "form-action 'none'; " +
             "upgrade-insecure-requests";
 
